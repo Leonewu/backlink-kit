@@ -1,0 +1,7 @@
+interface:
+  display_name: "backlink-kit"
+  short_description: "Manage web product backlink submissions"
+  default_prompt: "Use $backlink-kit in this web product repo to prepare backlink submission materials and maintain the footer carousel."
+
+policy:
+  allow_implicit_invocation: false

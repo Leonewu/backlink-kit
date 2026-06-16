@@ -1,6 +1,6 @@
 # backlink-kit
 
-`backlink-kit` is a manual Codex skill for web product teams that submit products to AI/tool directories and want to keep footer backlinks, badge links, and submission copy in one place.
+`backlink-kit` is a manual agent skill for web product teams that submit products to AI/tool directories and want to keep footer backlinks, badge links, and submission copy in one place.
 
 The skill helps an agent:
 
@@ -10,11 +10,32 @@ The skill helps an agent:
 - maintain a dark-theme-friendly footer badge carousel;
 - suggest candidate listing URLs for common AI/tool directories.
 
-The skill is manual-only. It is configured with `allow_implicit_invocation: false`, so it should only run when explicitly invoked as `$backlink-kit` or `backlink-kit`.
+The skill is manual-only. It is configured with `allow_implicit_invocation: false` for OpenAI/Codex-style agents, so it should only run when explicitly invoked as `$backlink-kit` or `backlink-kit`.
+
+It is not tied to Codex. The folder uses the portable `SKILL.md` convention and can be installed into any agent that supports local agent skills. The `backlink-kit/agents/openai.yaml` file is optional metadata for OpenAI/Codex-style runtimes.
 
 ## Installation
 
-Clone this repository, then copy or symlink the `backlink-kit/` skill folder into your Codex skills directory.
+Install with the open agent skills CLI:
+
+```bash
+npx skills add https://github.com/Leonewu/backlink-kit --skill backlink-kit
+```
+
+Useful variants:
+
+```bash
+# Install globally instead of only in the current project.
+npx skills add https://github.com/Leonewu/backlink-kit --skill backlink-kit -g
+
+# Install to specific supported agents.
+npx skills add https://github.com/Leonewu/backlink-kit --skill backlink-kit -a codex -a claude-code
+
+# List the skills exposed by this repository without installing.
+npx skills add https://github.com/Leonewu/backlink-kit --list
+```
+
+For manual installation, copy or symlink the `backlink-kit/` folder into your agent's skills directory. For example, with Codex:
 
 ```bash
 git clone https://github.com/Leonewu/backlink-kit.git
@@ -22,15 +43,7 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 cp -R backlink-kit/backlink-kit "${CODEX_HOME:-$HOME/.codex}/skills/backlink-kit"
 ```
 
-For active development, use a symlink instead:
-
-```bash
-git clone https://github.com/Leonewu/backlink-kit.git ~/project/backlink-kit
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-ln -sfn ~/project/backlink-kit/backlink-kit "${CODEX_HOME:-$HOME/.codex}/skills/backlink-kit"
-```
-
-After installing, start a fresh Codex session or reload skills if your environment supports it.
+After installing, restart your agent or reload skills if your environment supports it.
 
 ## Usage
 
@@ -68,7 +81,7 @@ The HTML file can be opened directly in a browser. It mirrors the Markdown conte
 You can also run the bundled generator directly:
 
 ```bash
-python3 backlink-kit/scripts/generate_submission_materials.py \
+python3 /path/to/backlink-kit/scripts/generate_submission_materials.py \
   --product-name "Product Name" \
   --website-url "https://example.com" \
   --primary-category "AI Tool" \
@@ -91,6 +104,18 @@ python3 backlink-kit/scripts/generate_submission_materials.py \
 ```
 
 Without `--output-dir`, the script writes to `.backlink-kit/`.
+
+## Distribution And Exposure
+
+There is no required central submission step. Public GitHub repos can be installed directly through `npx skills add`, so a working README, repo description, and clear topics are enough for basic distribution.
+
+Recommended exposure checklist:
+
+- add GitHub topics such as `agent-skills`, `ai-agents`, `codex-skill`, `seo`, `backlinks`, and `directory-submission`;
+- make the repo description include `agent skill` and `npx skills`;
+- submit a PR to relevant skill directories or awesome lists such as `awesome-agent-skills`;
+- share the install command in launch posts for X, LinkedIn, Reddit, Hacker News, or Product Hunt;
+- monitor discovery surfaces such as SkillsMP and skills.sh, which track the open agent skills ecosystem.
 
 ## Footer Backlink Behavior
 

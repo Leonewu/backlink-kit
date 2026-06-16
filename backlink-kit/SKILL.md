@@ -145,10 +145,10 @@ The HTML file should be directly openable from disk and display the same Markdow
 - Markdown mode, selected by default;
 - plain text mode without bullet Markdown markers.
 
-Use the bundled script when helpful:
+Use the bundled script when helpful. Resolve the script relative to this `SKILL.md` file in the installed skill directory; do not assume a Codex-specific or user-specific absolute path.
 
 ```bash
-python3 /Users/leone/.codex/skills/backlink-kit/scripts/generate_submission_materials.py \
+python3 /path/to/backlink-kit/scripts/generate_submission_materials.py \
   --product-name "Product Name" \
   --website-url "https://example.com" \
   --primary-category "AI Tool" \

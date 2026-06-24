@@ -63,7 +63,7 @@ The skill will first inspect the project for:
 - key product features;
 - existing footer backlinks and partner badges.
 
-If product name or website URL cannot be inferred confidently, it instructs the agent to ask before generating listing URLs.
+If product name or website URL cannot be inferred confidently, it instructs the agent to ask before generating listing URLs. If the project has no existing footer/backlink area, it also instructs the agent to ask before creating a new visible footer carousel.
 
 ## Generated Materials
 
@@ -76,7 +76,7 @@ Default outputs:
 .backlink-kit/backlink-submission-materials.html
 ```
 
-The HTML file can be opened directly in a browser. It mirrors the Markdown content and adds copy buttons for each field. The long description defaults to Markdown copy mode and can switch to plain text mode.
+The HTML file can be opened directly in a browser. It mirrors the Markdown content and adds copy buttons for each field. The long description defaults to Markdown copy mode and can switch to plain text mode. After generating it, the agent should explain what it is for and open it for preview when the environment supports an interactive browser; otherwise it should provide a clickable path and open command.
 
 You can also run the bundled generator directly:
 
@@ -123,6 +123,7 @@ The skill is framework-agnostic. It does not assume Next.js, React, Vite, Astro,
 
 Recommended behavior for web products:
 
+- ask before creating a brand-new visible footer carousel if the project does not already have a footer, backlink strip, featured-on section, or partner badge area;
 - show the backlink footer on public marketing/content pages;
 - hide it from app, admin, auth, dashboard, or workbench screens unless the product already has a global footer there;
 - render a duplicated track for infinite marquee behavior;
@@ -175,12 +176,21 @@ The skill can suggest candidate listing URLs for these directories. Many of thes
 | Days Launch | `https://dayslaunch.com/` | `https://dayslaunch.com/badages-awards.svg` |
 | Unite List | `https://unitelist.com/product/{domainStem}` | `https://unitelist.com/assets/images/badge-dark.png` |
 | IndieAI Directory | `https://indieai.directory/` | text fallback |
+| Product Hunt | `https://www.producthunt.com/products/{productSlug}` | official embed badge; requires post ID |
+| Uneed | `https://www.uneed.best/tool/{productSlug}` | `https://www.uneed.best/EMBED1B.png` |
+| Peerlist | `https://peerlist.io/{peerlistHandle}/project/{productSlug}` | official embed badge; requires project ID |
+| PeerPush | `https://peerpush.net/p/{productSlug}` | `https://peerpush.net/p/{productSlug}/badge.png` |
+| LaunchIgniter | `https://www.launchigniter.com/product/{productSlug}?ref=badge-{productSlug}` | winner badge; requires rank |
+| Twelve Tools | `https://twelve.tools` | `https://twelve.tools/badge0-dark.svg` |
+| Wired Business | `https://www.wired.business` | `https://wired.business/badge0-dark.svg` |
 
 Definitions:
 
 - `productSlug`: kebab-case product name, for example `Better Dating Photos` -> `better-dating-photos`.
 - `domain`: canonical host without protocol or `www`, for example `betterdatingphotos.com`.
 - `domainStem`: domain without TLD and dots, for example `betterdatingphotos.com` -> `betterdatingphotos`.
+
+Product Hunt post IDs, Peerlist handles/project IDs, and LaunchIgniter ranks are platform-assigned. The skill only reuses them when they appear in an approved link or official embed snippet.
 
 Some directories create opaque IDs or suffixes that cannot be inferred. For example, a Startup Fame approved URL may include a suffix like `-546`. Always verify final listing URLs before using them in production.
 
